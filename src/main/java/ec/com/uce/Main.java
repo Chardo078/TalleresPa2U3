@@ -35,9 +35,13 @@ public class Main {
         @Override
         public int run(String... args) throws Exception {
 
+            String hiloname = Thread.currentThread().getName();
+            System.out.println("NOMBRE HILO " + hiloname);
+            System.out.println("id: " + Thread.currentThread().threadId());
+
             System.out.println("NUEVO PROYECTO TEST");
 
-           /*  Factura factura = new Factura();
+            Factura factura = new Factura();
             factura.setFecha(LocalDate.of(1998, 2, 5));
             factura.setNumero("09987565412");
             factura.setRuc("1726520495001");
@@ -45,9 +49,8 @@ public class Main {
             facturaService.guardar(factura);
 
             Factura fact = facturaService.buscarPorId(1);
-            System.out.println("Factura: " + fact.getNumero());*/
+            System.out.println("Factura: " + fact.getNumero());
 
-           
             Mail mail = new Mail();
             mail.setRemitente("admin@uce.edu.ec");
             mail.setDestinatario("estudiante@uce.edu.ec");
@@ -55,11 +58,8 @@ public class Main {
             mail.setContenido("Mensaje de prueba");
             mail.setFechaEnvio(LocalDateTime.now());
 
-           // mailService.guardar(mail);
+            mailService.guardar(mail);
 
-            
-
-            
             Reporte reporte = new Reporte();
             reporte.setTitulo("Reporte Mensual");
             reporte.setDescripcion("Reporte de actividades");
@@ -67,7 +67,7 @@ public class Main {
             reporte.setFecha(LocalDate.now());
             reporte.setEstado("Generado");
 
-            //reporteService.guardar(reporte);
+            reporteService.guardar(reporte);
 
             Reporte repBuscado = reporteService.buscarPorId(1);
             System.out.println("Tipo de Reporte por Id: " + repBuscado.getTitulo());
