@@ -22,7 +22,8 @@ public class MedirTiempoInterceptor {
 
         long tiempoTranscurrido = fin - inicio;
 
-        System.out.println("tienpo transcurrido :" + tiempoTranscurrido + "ms" + "nombre del metodo: " + nombreMetodo);
+        System.out
+                .println("tienpo transcurrido :" + tiempoTranscurrido + " ms -" + "Nombre del metodo: " + nombreMetodo);
 
         return resultado;
     }

@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import ec.com.uce.application.service.FacturaService;
+import ec.com.uce.application.service.FacturaServiceParalelo;
 import ec.com.uce.application.service.MailService;
 import ec.com.uce.application.service.ReporteService;
 import ec.com.uce.domain.model.Factura;
@@ -24,13 +25,7 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private FacturaService facturaService;
-
-        @Inject
-        private MailService mailService;
-
-        @Inject
-        private ReporteService reporteService;
+        private FacturaServiceParalelo facturaServiceParalelo;
 
         @Override
         public int run(String... args) throws Exception {
@@ -46,35 +41,7 @@ public class Main {
             factura.setNumero("09987565412");
             factura.setRuc("1726520495001");
 
-            facturaService.guardar(factura);
-
-            Factura fact = facturaService.buscarPorId(1);
-            System.out.println("Factura: " + fact.getNumero());
-
-            Mail mail = new Mail();
-            mail.setRemitente("admin@uce.edu.ec");
-            mail.setDestinatario("estudiante@uce.edu.ec");
-            mail.setAsunto("Prueba");
-            mail.setContenido("Mensaje de prueba");
-            mail.setFechaEnvio(LocalDateTime.now());
-
-            mailService.guardar(mail);
-
-            Reporte reporte = new Reporte();
-            reporte.setTitulo("Reporte Mensual");
-            reporte.setDescripcion("Reporte de actividades");
-            reporte.setAutor("Richard Gonzaga");
-            reporte.setFecha(LocalDate.now());
-            reporte.setEstado("Generado");
-
-            reporteService.guardar(reporte);
-
-            Reporte repBuscado = reporteService.buscarPorId(1);
-            System.out.println("Tipo de Reporte por Id: " + repBuscado.getTitulo());
-
-            Mail mailBuscado = mailService.buscarPorId(1);
-            System.out.println("Asunto por id: " + mailBuscado.getAsunto());
-
+            this.facturaServiceParalelo.guardar(factura);
             return 0;
         }
     }

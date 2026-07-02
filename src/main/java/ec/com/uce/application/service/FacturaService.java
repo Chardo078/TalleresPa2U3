@@ -1,5 +1,6 @@
 package ec.com.uce.application.service;
 
+import ec.com.uce.application.service.interceptors.MedirTiempo;
 import ec.com.uce.domain.model.Factura;
 import ec.com.uce.domain.model.Mail;
 import ec.com.uce.domain.model.Reporte;

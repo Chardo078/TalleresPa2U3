@@ -20,13 +20,13 @@ public class ReporteService {
         String hiloname = Thread.currentThread().getName();
         System.out.println("NOMBRE HILO reporte service " + hiloname);
         System.out.println("id: " + Thread.currentThread().threadId());
-        reporte.persist();
-        // this.reporteRepository.persist(reporte);
+
+        this.reporteRepository.persist(reporte);
     }
 
     public Reporte buscarPorId(Integer id) {
-        return Reporte.findById(id);
-        // return this.reporteRepository.findById(id);
+
+        return this.reporteRepository.findById(id);
     }
 
 }
