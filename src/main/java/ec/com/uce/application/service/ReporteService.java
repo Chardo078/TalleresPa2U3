@@ -26,6 +26,8 @@ public class ReporteService {
 
     public Reporte buscarPorId(Integer id) {
 
+        String hiloname = Thread.currentThread().getName();
+        System.out.println("NOMBRE HILO " + hiloname);
         return this.reporteRepository.findById(id);
     }
 

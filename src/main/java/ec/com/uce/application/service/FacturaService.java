@@ -22,6 +22,7 @@ public class FacturaService {
     @Inject
     private MailService mailService;
 
+    @MedirTiempo
     public void guardar(Factura factura) {
 
         String hiloname = Thread.currentThread().getName();

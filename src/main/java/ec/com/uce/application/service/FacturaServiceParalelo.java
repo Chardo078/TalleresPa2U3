@@ -1,5 +1,6 @@
 package ec.com.uce.application.service;
 
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -18,16 +19,16 @@ import jakarta.transaction.Transactional;
 public class FacturaServiceParalelo {
 
     @Inject
-    private MailService mailService;
+    private MailServiceTarea mailServiceT;
 
     @Inject
-    private ReporteService reporteService;
+    private ReporteServiceTarea reporteServicet;
 
     @Inject
     private FacturaRepositoryImpl facturaRepositoryImpl;
 
     @MedirTiempo
-    public void guardar(Factura factura) {
+    public void guardar(Factura factura) throws InterruptedException, ExecutionException {
 
         String hiloname = Thread.currentThread().getName();
         System.out.println("NOMBRE HILO facturaservice " + hiloname);
@@ -42,23 +43,21 @@ public class FacturaServiceParalelo {
         repo.setAutor("Daniel");
         repo.setDescripcion("reporte de la factura");
 
-        ReporteServiceTarea reporteTarea = new ReporteServiceTarea(repo, reporteService);
-        Future<?> reporteFut = executorService.submit(reporteTarea);
+        // ReporteServiceTarea reporteTarea = new ReporteServiceTarea(repo,
+        // reporteService);
+        Future<?> reporteFut = executorService.submit(reporteServicet);
 
         Mail m1 = new Mail();
         m1.setAsunto("urgente");
         m1.setDestinatario("Jose Ruiz");
         m1.setContenido("contenido");
 
-        MailServiceTarea mailTarea = new MailServiceTarea(m1, mailService);
-        Future<?> mailFut = executorService.submit(mailTarea);
+        // MailServiceTarea mailTarea = new MailServiceTarea(m1, mailService);
+        Future<?> mailFut = executorService.submit(mailServiceT);
+
+        reporteFut.get();
+        mailFut.get();
 
         executorService.shutdown();
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-
-            e.printStackTrace();
-        }
     }
 }
