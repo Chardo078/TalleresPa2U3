@@ -14,7 +14,6 @@ public class AuditoriaService {
     @Inject
     private AuditoriaRepositoryImpl aRepositoryImpl;
 
-    @MedirTiempo
     public void guardar(Auditoria auditoria) {
 
         this.aRepositoryImpl.persist(auditoria);

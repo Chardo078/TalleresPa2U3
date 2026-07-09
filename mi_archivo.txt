@@ -1,0 +1,5 @@
+guardar
+Tiempo: 2026-07-08T19:22:59.407301200
+Método: guardar
+Argumentos: [Estudiante [id=null, nombre=Samuel, apellido=perez]]
+-----------------------------------------

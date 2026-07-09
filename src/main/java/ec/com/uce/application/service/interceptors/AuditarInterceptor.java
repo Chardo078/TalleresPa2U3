@@ -14,32 +14,26 @@ import jakarta.transaction.Transactional;
 @Interceptor
 public class AuditarInterceptor {
 
-    
-
     @AroundInvoke
     @Transactional
     public Object auditoria(InvocationContext context) throws Exception {
 
-       System.out.println("Auditando metodo");
+        System.out.println("Auditando metodo");
         long tiempoInicio = System.currentTimeMillis();
 
         try {
-           
+
             return context.proceed();
 
         } finally {
-           
 
             long tiempoFin = System.currentTimeMillis();
             long tiempoTranscurrido = tiempoFin - tiempoInicio;
 
-            
             Auditoria auditoria = new Auditoria();
 
-            
             auditoria.setNombreMetodo(context.getMethod().getName());
 
-            
             Object[] parametros = context.getParameters();
             String argumentosStr = parametros != null ? Arrays.toString(parametros) : "Sin argumentos";
             auditoria.setArgumentos(argumentosStr);
@@ -47,7 +41,6 @@ public class AuditarInterceptor {
             auditoria.setFecha(LocalDate.now());
             auditoria.setTiempo(tiempoTranscurrido);
 
-            
             QuarkusTransaction.requiringNew().run(() -> {
                 auditoria.persist();
             });

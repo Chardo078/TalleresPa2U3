@@ -1,10 +1,9 @@
 package ec.com.uce.application.service;
 
-import ec.com.uce.application.service.interceptors.MedirTiempo;
 import ec.com.uce.domain.model.Mail;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
-import jakarta.transaction.TransactionScoped;
+
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
