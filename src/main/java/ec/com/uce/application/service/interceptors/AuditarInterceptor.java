@@ -34,10 +34,6 @@ public class AuditarInterceptor {
 
             auditoria.setNombreMetodo(context.getMethod().getName());
 
-            Object[] parametros = context.getParameters();
-            String argumentosStr = parametros != null ? Arrays.toString(parametros) : "Sin argumentos";
-            auditoria.setArgumentos(argumentosStr);
-
             auditoria.setFecha(LocalDate.now());
             auditoria.setTiempo(tiempoTranscurrido);
 
