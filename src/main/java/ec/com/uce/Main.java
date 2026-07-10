@@ -3,8 +3,10 @@ package ec.com.uce;
 import java.util.ArrayList;
 import java.util.List;
 
+import ec.com.uce.application.service.ClienteService;
 import ec.com.uce.application.service.EstudianteService;
 import ec.com.uce.application.service.ReporteService;
+import ec.com.uce.domain.model.Cliente;
 import ec.com.uce.domain.model.Estudiante;
 import ec.com.uce.domain.model.Reporte;
 import io.quarkus.runtime.Quarkus;
@@ -22,7 +24,7 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private ReporteService reporteService;
+        private ClienteService clienteService;
 
         @Override
         public int run(String... args) throws Exception {
@@ -31,17 +33,19 @@ public class Main {
             System.out.println("NOMBRE HILO " + hiloname);
             System.out.println("id: " + Thread.currentThread().threadId());
 
-            List<Reporte> lista = new ArrayList<>();
+            List<Cliente> lista = new ArrayList<>();
 
-            for (int i = 0; i < 10; i++) {
-                Reporte r1 = new Reporte();
-                r1.setAutor("Jose");
-                r1.setDescripcion("descripcionPrueba");
-
-                lista.add(r1);
+            for (int i = 0; i < 500; i++) {
+                Cliente  c1 = new Cliente();
+                c1.setCedula((long) (173456789+i));
+                c1.setCodigoContrato(123+i);
+                c1.setTelefono((long) (432654644+i));
+                c1.setNumCuenta((long)(654654654+i));
+                
+                lista.add(c1);
             }
 
-            this.reporteService.guardarListaReportes(lista);
+            this.clienteService.guardarListaClientes(lista);
             return 0;
         }
     }
