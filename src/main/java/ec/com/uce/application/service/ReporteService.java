@@ -22,11 +22,14 @@ public class ReporteService {
         String hiloname = Thread.currentThread().getName();
         System.out.println("NOMBRE HILO reporte service " + hiloname);
         System.out.println("id: " + Thread.currentThread().threadId());
-        try {
-            Thread.sleep(3000);
-        } catch (Exception e) {
+        /*
+         * try {
+         * Thread.sleep(1000);
+         * } catch (Exception e) {
+         * 
+         * }
+         */
 
-        }
         this.reporteRepository.persist(reporte);
     }
 
@@ -38,6 +41,20 @@ public class ReporteService {
 
             this.guardar(p);
         }
+    }
+
+    @Auditar
+    @MedirTiempo
+    public void guardarListaReportesParalelo(List<Reporte> lista) {
+
+        lista.parallelStream().forEach(rep -> {
+
+            // aqui programo la logica que quiero que se aplique
+            // a cada item de la lista
+
+            this.guardar(rep);
+
+        });
     }
 
     public Reporte buscarPorId(Integer id) {
