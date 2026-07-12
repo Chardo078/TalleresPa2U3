@@ -23,11 +23,7 @@ public class ClienteService {
         String hiloname = Thread.currentThread().getName();
         System.out.println("NOMBRE HILO reporte service " + hiloname);
         System.out.println("id: " + Thread.currentThread().threadId());
-        try {
-            Thread.sleep(30);
-        } catch (Exception e) {
-
-        }
+       
         this.clienteRepositoryImpl.persist(cliente);
     }
 
@@ -40,6 +36,19 @@ public class ClienteService {
             this.guardar(c);
         }
     }
+
+    @Auditar
+    @MedirTiempo
+    public void guardarListaClientesParalelo(List<Cliente> lista) {
+
+        lista.parallelStream().forEach(listClien->{
+
+            this.guardar(listClien);
+        
+        });
+
+    }
+
 
     public Cliente buscarCliente(Integer id) {
 

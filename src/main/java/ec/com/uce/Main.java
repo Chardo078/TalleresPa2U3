@@ -35,7 +35,7 @@ public class Main {
 
             List<Cliente> lista = new ArrayList<>();
 
-            for (int i = 0; i < 500; i++) {
+            for (int i = 0; i < 500000; i++) {
                 Cliente  c1 = new Cliente();
                 c1.setCedula((long) (173456789+i));
                 c1.setCodigoContrato(123+i);
@@ -45,7 +45,7 @@ public class Main {
                 lista.add(c1);
             }
 
-            this.clienteService.guardarListaClientes(lista);
+            this.clienteService.guardarListaClientesParalelo(lista);
             return 0;
         }
     }
